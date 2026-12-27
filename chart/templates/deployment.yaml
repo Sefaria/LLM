@@ -30,3 +30,12 @@ spec:
             name: {{ .Values.redis.sentinelPassword.ref }}
             optional: true
         resources: {{ .Values.deployment.resources | toYaml | nindent 10 }}
+        {{- if .Values.deployment.livenessProbe.enabled }}
+        livenessProbe:
+          exec:
+            command: ["python3", "/app/celery_setup/healthcheck.py"]
+          initialDelaySeconds: 60
+          periodSeconds: 60
+          timeoutSeconds: 30
+          failureThreshold: 5
+        {{- end }}

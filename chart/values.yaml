@@ -12,6 +12,10 @@ deployment:
     limits:
       cpu: 2000m
       memory: 5Gi
+  # Restarts a worker that no longer answers through Redis.
+  # Needs an image that has /app/celery_setup/healthcheck.py: 1.3.6 and older do not.
+  livenessProbe:
+    enabled: false
   anthropicSecretRef: anthropic-api-key
   openaiSecretRef: openai-api-key
 redis:
