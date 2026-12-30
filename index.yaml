@@ -123,6 +123,23 @@ entries:
   sefaria-llm:
   - apiVersion: v2
     appVersion: v1.3.6
+    created: "2026-12-30T11:34:38.12377775Z"
+    description: A Helm chart for deploying Sefaria LLM service
+    digest: bb690defd20e1e3f1906eba1c461d1d92c529ac571a2ed34c72ef24058b1f3a7
+    home: https://sefaria.org
+    icon: https://raw.githubusercontent.com/Sefaria/Sefaria-Project/e757b59968adbc0d6845eaa1b420f934ad864d32/static/img/logo/icon.svg
+    maintainers:
+    - email: dev@sefaria.org
+      name: Sefaria
+    name: sefaria-llm
+    sources:
+    - https://github.com/Sefaria/Sefaria-LLM
+    type: application
+    urls:
+    - https://Sefaria.github.io/LLM/sefaria-llm-1.1.9.tgz
+    version: 1.1.9
+  - apiVersion: v2
+    appVersion: v1.3.6
     created: "2026-12-30T07:56:19.191087856Z"
     description: A Helm chart for deploying Sefaria LLM service
     digest: 3d75636103c476ca0df29137520e12dcba179e5532345f3d40af05d2c1187a42
@@ -410,4 +427,4 @@ entries:
     urls:
     - https://Sefaria.github.io/LLM/sefaria-llm-1.0.2-fix-release.1.tgz
     version: 1.0.2-fix-release.1
-generated: "2026-12-30T07:56:19.18971478Z"
+generated: "2026-12-30T11:34:38.123278572Z"
