@@ -1,10 +1,9 @@
 """
-NOTE: This file is a direct copy of the same file in the Sefaria-Project repo
+NOTE: This file mirrors sefaria/celery_setup/generate_config.py in the Sefaria-Project repo
 This file is required for any new service that wants to configure celery
 We should consider releasing this as a pip module but it's not clear where that would live at this point
 """
 import re
-import dns.resolver
 from dataclasses import dataclass
 
 
@@ -48,22 +47,17 @@ def generate_config(redis_config: RedisConfig, sentinel_config: SentinelConfig =
     :param sentinel_config: optional, only pass if connecting to redis sentinel
     """
     if sentinel_config.is_configured():
-        redisdns = dns.resolver.resolve(sentinel_config.url, 'A')
-        addressstring = []
-        for res in redisdns.response.answer:
-            for item in res.items:
-                curr_redis_url = f"sentinel://{item.to_text()}:{sentinel_config.port}"
-                curr_redis_url = add_password_to_url(curr_redis_url, redis_config.password)
-                addressstring.append(curr_redis_url)
-        joined_address = ";".join(addressstring)
+        # The hostname is deliberately not resolved here. It is resolved again on every new connection, so
+        # Sentinel pods that restart with new IPs are found without restarting this worker.
+        sentinel_address = add_password_to_url(f"sentinel://{sentinel_config.url}:{sentinel_config.port}", redis_config.password)
         merged_transport_opts = {
             **sentinel_config.transport_opts,
             "sentinel_kwargs": {"password": sentinel_config.password}
         }
 
         return {
-            "broker_url": add_db_num_to_url(joined_address, sentinel_config.port, redis_config.broker_db_num),
-            "result_backend": add_db_num_to_url(joined_address, sentinel_config.port, redis_config.result_backend_db_num),
+            "broker_url": add_db_num_to_url(sentinel_address, sentinel_config.port, redis_config.broker_db_num),
+            "result_backend": add_db_num_to_url(sentinel_address, sentinel_config.port, redis_config.result_backend_db_num),
             "result_backend_transport_options": merged_transport_opts,
             "broker_transport_options": merged_transport_opts,
         }

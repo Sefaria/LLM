@@ -1,3 +1,10 @@
+deployment:
+  livenessProbe:
+    enabled: true
+  # The chart default is 5Gi; production has been running with 7Gi.
+  resources:
+    limits:
+      memory: 7Gi
 redis:
   url: ""
   port: 26379
